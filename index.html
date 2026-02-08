@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Parfum - Premium Fragrances</title>
+    <meta name="description"
+        content="Discover our exclusive collection of luxury perfumes. Immerse yourself in a world of exquisite fragrances crafted for the modern connoisseur.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>LUXE PARFUM</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#collection" class="nav-link">Collection</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="search-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn" id="cart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Model -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-subtitle">New Collection 2026</span>
+                <h2 class="hero-title">Essence of<br>Elegance</h2>
+                <p class="hero-description">
+                    Discover our exclusive collection of luxury perfumes.
+                    Each fragrance tells a unique story, crafted with the finest ingredients.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Explore Collection</button>
+                    <button class="btn btn-secondary">Learn More</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>150+</h3>
+                        <p>Unique Fragrances</p>
+                    </div>
+                    <div class="stat">
+                        <h3>50K+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="stat">
+                        <h3>25+</h3>
+                        <p>Awards Won</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-3d">
+                <canvas id="canvas-3d"></canvas>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section id="collection" class="collection">
+        <div class="section-header">
+            <span class="section-subtitle">Our Bestsellers</span>
+            <h2 class="section-title">Featured Collection</h2>
+        </div>
+        <div class="products-grid">
+            <!-- Product Card 1 -->
+            <div class="product-card">
+                <div class="product-image"
+                    style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+                    <img src="assets/1.avif" alt="Midnight Noir" id="product-img-1">
+                    <div class="product-overlay">
+                        <button class="btn-quick-view">Quick View</button>
+                    </div>
+                    <span class="product-badge">New</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Midnight Noir</h3>
+                    <p class="product-category">Eau de Parfum</p>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(248)</span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$129.00</span>
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card">
+                <div class="product-image"
+                    style="background: linear-gradient(135deg, #4a1942 0%, #6b2d5c 50%, #8b4789 100%);">
+                    <img src="assets/2.png" alt="Velvet Rose" id="product-img-2">
+                    <div class="product-overlay">
+                        <button class="btn-quick-view">Quick View</button>
+                    </div>
+                    <span class="product-badge bestseller">Bestseller</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Velvet Rose</h3>
+                    <p class="product-category">Eau de Toilette</p>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(392)</span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$149.00</span>
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card">
+                <div class="product-image"
+                    style="background: linear-gradient(135deg, #0a4d68 0%, #088395 50%, #05bfdb 100%);">
+                    <img src="assets/3.avif" alt="Ocean Breeze" id="product-img-3">
+                    <div class="product-overlay">
+                        <button class="btn-quick-view">Quick View</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Ocean Breeze</h3>
+                    <p class="product-category">Eau de Parfum</p>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-count">(156)</span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$119.00</span>
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="product-card">
+                <div class="product-image"
+                    style="background: linear-gradient(135deg, #6b4423 0%, #a0522d 50%, #d4af37 100%);">
+                    <img src="assets/4.png" alt="Golden Amber" id="product-img-4">
+                    <div class="product-overlay">
+                        <button class="btn-quick-view">Quick View</button>
+                    </div>
+                    <span class="product-badge limited">Limited</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Golden Amber</h3>
+                    <p class="product-category">Extrait de Parfum</p>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(421)</span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$189.00</span>
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <div class="about-image"
+                style="background: linear-gradient(135deg, #2c1810 0%, #5c3d2e 50%, #8b6f47 100%);">
+                <img src="assets/big_image.jpg" alt="Perfume craftsmanship" id="about-img">
+                <div class="about-badge">
+                    <span class="badge-number">25+</span>
+                    <span class="badge-text">Years of Excellence</span>
+                </div>
+            </div>
+            <div class="about-text">
+                <span class="section-subtitle">Our Story</span>
+                <h2 class="section-title">Crafting Timeless Fragrances</h2>
+                <p class="about-description">
+                    For over two decades, we've been creating exceptional perfumes that capture
+                    the essence of luxury and sophistication. Each fragrance is a masterpiece,
+                    meticulously crafted using the finest ingredients from around the world.
+                </p>
+                <p class="about-description">
+                    Our master perfumers blend traditional techniques with modern innovation,
+                    ensuring every bottle tells a unique story. From the first spritz to the
+                    lingering base notes, experience the art of perfumery at its finest.
+                </p>
+                <div class="about-features">
+                    <div class="feature">
+                        <div class="feature-icon">🌿</div>
+                        <h4>Natural Ingredients</h4>
+                        <p>Sourced from sustainable farms worldwide</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✨</div>
+                        <h4>Handcrafted</h4>
+                        <p>Each bottle is carefully crafted by experts</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎨</div>
+                        <h4>Unique Blends</h4>
+                        <p>Exclusive formulations you won't find elsewhere</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section id="contact" class="newsletter">
+        <div class="newsletter-content">
+            <h2 class="newsletter-title">Join Our Exclusive Club</h2>
+            <p class="newsletter-description">
+                Subscribe to receive updates on new arrivals, special offers, and fragrance tips.
+            </p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" class="newsletter-input" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-logo">LUXE PARFUM</h3>
+                <p class="footer-description">
+                    Crafting timeless fragrances since 2001. Experience luxury in every drop.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Shop</h4>
+                <ul class="footer-links">
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Bestsellers</a></li>
+                    <li><a href="#">Men's Collection</a></li>
+                    <li><a href="#">Women's Collection</a></li>
+                    <li><a href="#">Gift Sets</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Luxe Parfum. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
